@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">App Lock Eye</string>
+    <string name="accessibility_service_description">
+        Bu xizmat tanlangan ilovalar ochilganda ularni Face ID yoki barmoq izi
+        bilan himoya qilish uchun ishlatiladi. Hech qanday ma\'lumot yig\'ilmaydi
+        yoki uzatilmaydi — hammasi faqat qurilma ichida ishlaydi.
+    </string>
+</resources>

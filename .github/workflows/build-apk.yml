@@ -1,0 +1,34 @@
+name: Android APK Qurish
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Kodni olish
+        uses: actions/checkout@v4
+
+      - name: JDK 17 o'rnatish
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Gradle o'rnatish
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.4'
+
+      - name: APK qurish (Debug)
+        run: gradle assembleDebug
+
+      - name: Tayyor APK-ni saqlash
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-lock-eye-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
